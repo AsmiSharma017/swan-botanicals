@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Swan Botanicals - Contact</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      background: #fdecea; /* light peachy pink */
+      color: #333;
+    }
+    h1, h2, h3 {
+      font-family: "Georgia", serif;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .navbar .logo img {
+      height: 50px;
+    }
+    .navbar .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .navbar .nav-links a:hover {
+      color: #006666;
+    }
+    /* CONTACT INFO BAR */
+    .contact-info {
+      font-size: 14px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .contact-info a {
+      text-decoration: none;
+      color: #333;
+    }
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 50px;
+      background: linear-gradient(to bottom right, #fceae8, #f8d7d4);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #40916c, #2d6a4f);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2d6a4f;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: none;
+    }
+    .faq {
+      margin-top: 40px;
+    }
+    .faq h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .faq .card {
+      margin-bottom: 15px;
+    }
+    @media(max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">
+      <img src="logo.webp" alt="Logo">
+    </div>
+    <div class="nav-links">
+      <a href="index.html">About Us</a>
+      <a href="skin.html">Skin</a>
+      <a href="hair.html">Hair</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:info@houseofswan.com">📧 info@houseofswan.com</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Get in Touch</h1>
+    <p>Where botanical meets quality, conversations bloom naturally. We'd love to hear from you.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <div class="container">
+    <div class="grid">
+      <!-- Form -->
+      <div class="card">
+        <h2>Send Us a Message</h2>
+        <form id="contactForm">
+          <label>Your Name *</label>
+          <input type="text" name="name" required>
+          <label>Email Address *</label>
+          <input type="email" name="email" required>
+          <label>Phone Number</label>
+          <input type="tel" name="phone">
+          <label>Subject *</label>
+          <input type="text" name="subject" required>
+          <label>Your Message *</label>
+          <textarea name="message" rows="5" required></textarea>
+          <button type="submit">Send Message </button>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="card">
+        <h2>Contact Information</h2>
+        <p><strong>Our Botanical Studio</strong><br>
+          123 Botanical Avenue<br>
+          Green Valley, Nature State</p>
+        <p><strong>Call Us</strong><br>
+          +1 (234) 567-890</p>
+        <p><strong>Email Us</strong><br>
+          info@houseofswan.com</p>
+        <p><strong>WhatsApp</strong><br>
+          <a href="https://wa.me/919912882905" target="_blank">+91 99128 82905</a></p>
+        <p><strong>Business Hours</strong><br>
+          Mon-Fri: 9am - 6pm<br>
+          Sat: 10am - 4pm<br>
+          Sun: Closed</p>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h3>How quickly will I see results?</h3>
+        <p>Most customers notice improvements within 7-14 days, with significant results after 4-6 weeks.</p>
+      </div>
+      <div class="card">
+        <h3>Are your products suitable for sensitive skin?</h3>
+        <p>Yes! Our dermatologist-verified formulas are designed for gentle yet effective care.</p>
+      </div>
+      <div class="card">
+        <h3>Do you offer sample sizes?</h3>
+        <p>Yes! Contact us for sample options.</p>
+      </div>
+      <div class="card">
+        <h3>What makes Swan Botanicals different?</h3>
+        <p>Our unique mother-inspired approach, 99% botanical ingredients, and commitment to safety.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Message Sent Successfully! 🌿</div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const toast = document.getElementById("toast");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      toast.style.display = "block";
+      toast.textContent = "Message Sent Successfully! 🌿 We'll get back within 24 hours.";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 4000);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty Quiz</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+        background-color: cadetblue;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.9); /* blush pink */
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar h2 {
+      margin: 0;
+      color: white;
+      font-size: 22px;
+    }
+    .navbar a {
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1, h2, h3 {
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .progress-container {
+      margin: 20px 0;
+    }
+
+    .progress-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: #eee;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: blush;
+      transition: width 0.3s;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff; /* blush pink */
+      color: rgb(0, 0, 0);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+    }
+
+    .btn:hover {
+      background: #ff9aae;
+    }
+
+    .nav-btn {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: #555;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .results {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .recommendation {
+      background: #f9f9f9;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .action-btn {
+      margin: 10px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      font-size: 16px;
+    }
+
+    .outline {
+      border: 1px solid #aaa;
+      background: white;
+      color: #333;
+    }
+
+    .primary {
+      background: #ffb6c1; /* blush pink */
+      color: white;
+    }
+
+    .primary:hover {
+      background: #ff9aae;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+  
+    <div>
+        <div class="logo">
+            <img src="logo.webp" alt="Logo" width="100">
+          </div>
+          <a href="index.html">Home</a>
+          <a href="skin.html">Skin</a>
+          <a href="hair.html">Hair</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="contact.html">Contact</a>
+        
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="quiz">
+      <h1 class="text-center">Discover Your Perfect Products</h1>
+      <p class="text-center">Answer a few questions to get personalized recommendations</p>
+
+      <div class="progress-container">
+        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+          <span id="progress-text">Question 1 of 6</span>
+          <span id="progress-percent">0% complete</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="question-text"></h2>
+        <div id="options"></div>
+        <button class="nav-btn" onclick="goBack()" id="back-btn" style="display:none;">⬅ Previous Question</button>
+      </div>
+    </div>
+
+    <div id="results" style="display:none;">
+      <div class="results">
+        <h1>Your Personal Recommendations</h1>
+        <p>Based on your answers, here are some suggested products for you:</p>
+      </div>
+      <div id="recommendation-list"></div>
+      <div class="text-center">
+        <button class="action-btn outline" onclick="resetQuiz()">Retake Quiz</button>
+        <button class="action-btn primary" onclick="location.href='skin.html'">Shop Recommendations</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 'skinType',
+        question: 'How would you describe your skin type?',
+        category: 'skin',
+        options: [
+          { value: 'dry', label: 'Dry - Often feels tight and flaky' },
+          { value: 'oily', label: 'Oily - Shiny with enlarged pores' },
+          { value: 'combination', label: 'Combination - Oily T-zone, dry cheeks' },
+          { value: 'sensitive', label: 'Sensitive - Easily irritated or reactive' },
+          { value: 'normal', label: 'Normal - Balanced and comfortable' }
+        ]
+      },
+      {
+        id: 'skinConcerns',
+        question: 'What is your primary skin concern?',
+        category: 'skin',
+        options: [
+          { value: 'acne', label: 'Acne and breakouts' },
+          { value: 'aging', label: 'Fine lines and aging' },
+          { value: 'dullness', label: 'Dullness and uneven tone' },
+          { value: 'dryness', label: 'Excessive dryness' },
+          { value: 'redness', label: 'Redness and irritation' }
+        ]
+      },
+      {
+        id: 'hairType',
+        question: 'What best describes your hair type?',
+        category: 'hair',
+        options: [
+          { value: 'straight', label: 'Straight - Naturally sleek and smooth' },
+          { value: 'wavy', label: 'Wavy - Natural waves and texture' },
+          { value: 'curly', label: 'Curly - Defined curls and bounce' },
+          { value: 'coily', label: 'Coily - Tight curls and coils' }
+        ]
+      },
+      {
+        id: 'hairConcerns',
+        question: 'What is your main hair concern?',
+        category: 'hair',
+        options: [
+          { value: 'dryness', label: 'Dryness and lack of moisture' },
+          { value: 'damage', label: 'Damage and breakage' },
+          { value: 'frizz', label: 'Frizz and unmanageability' },
+          { value: 'thinning', label: 'Thinning and lack of volume' },
+          { value: 'scalp', label: 'Scalp issues (dandruff, sensitivity)' }
+        ]
+      },
+      {
+        id: 'routine',
+        question: 'How much time do you prefer to spend on your beauty routine?',
+        category: 'lifestyle',
+        options: [
+          { value: 'minimal', label: '5-10 minutes - Quick and simple' },
+          { value: 'moderate', label: '15-20 minutes - Balanced approach' },
+          { value: 'extensive', label: '30+ minutes - Comprehensive care' }
+        ]
+      },
+      {
+        id: 'preferences',
+        question: 'What matters most to you in beauty products?',
+        category: 'lifestyle',
+        options: [
+          { value: 'natural', label: 'Natural and organic ingredients' },
+          { value: 'effective', label: 'Fast and visible results' },
+          { value: 'gentle', label: 'Gentle and non-irritating formulas' },
+          { value: 'luxury', label: 'Luxurious experience and packaging' }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let answers = {};
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("question-text").innerText = q.question;
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.innerText = opt.label;
+        btn.onclick = () => handleAnswer(opt.value);
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById("progress-text").innerText =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+      const percent = Math.round(((currentQuestion + 1) / questions.length) * 100);
+      document.getElementById("progress-percent").innerText = `${percent}% complete`;
+      document.getElementById("progress-fill").style.width = percent + "%";
+
+      document.getElementById("back-btn").style.display = currentQuestion > 0 ? "inline-block" : "none";
+    }
+
+    function handleAnswer(value) {
+      answers[questions[currentQuestion].id] = value;
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function goBack() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      answers = {};
+      document.getElementById("quiz").style.display = "block";
+      document.getElementById("results").style.display = "none";
+      loadQuestion();
+    }
+
+    function showResults() {
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("results").style.display = "block";
+
+      const recDiv = document.getElementById("recommendation-list");
+      recDiv.innerHTML = "";
+
+      const { skinType, skinConcerns, hairType, hairConcerns, routine, preferences } = answers;
+
+      const recommendations = { skin: [], hair: [], lifestyle: [] };
+
+      if (skinType === 'dry' || skinConcerns === 'dryness')
+        recommendations.skin.push("Hydrating Botanical Serum", "Moisture Lock Night Cream");
+      if (skinType === 'oily' || skinConcerns === 'acne')
+        recommendations.skin.push("Purifying Tea Tree Cleanser", "Clarifying Sage Toner");
+      if (skinConcerns === 'aging')
+        recommendations.skin.push("Anti-Aging Rose Serum", "Regenerating Eye Cream");
+      if (skinType === 'sensitive' || skinConcerns === 'redness')
+        recommendations.skin.push("Gentle Chamomile Cleanser", "Soothing Calendula Moisturizer");
+
+      if (hairConcerns === 'dryness' || hairType === 'curly')
+        recommendations.hair.push("Deep Moisture Argan Shampoo", "Nourishing Hair Mask");
+      if (hairConcerns === 'damage')
+        recommendations.hair.push("Repair & Restore Treatment", "Protein Bond Builder");
+      if (hairConcerns === 'frizz')
+        recommendations.hair.push("Smoothing Coconut Conditioner", "Anti-Frizz Serum");
+      if (hairConcerns === 'thinning')
+        recommendations.hair.push("Volume Boost Shampoo", "Scalp Stimulating Tonic");
+
+      if (routine === 'minimal')
+        recommendations.lifestyle.push("All-in-One Beauty Balm", "Multi-Purpose Botanical Oil");
+      if (preferences === 'luxury')
+        recommendations.lifestyle.push("Signature Fragrance Collection", "Premium Gift Set");
+
+      if (recommendations.skin.length) {
+        recDiv.innerHTML += `<h3>Skin Care Recommendations</h3>`;
+        recommendations.skin.forEach(p => recDiv.innerHTML += `<div class="recommendation">${p}</div>`);
+      }
+      if (recommendations.hair.length) {
+        recDiv.innerHTML += `<h3>Hair Care Recommendations</h3>`;
+        recommendations.hair.forEach(p => recDiv.innerHTML += `<div class="recommendation">${p}</div>`);
+      }
+      if (recommendations.lifestyle.length) {
+        recDiv.innerHTML += `<h3>Lifestyle Additions</h3>`;
+        recommendations.lifestyle.forEach(p => recDiv.innerHTML += `<div class="recommendation">${p}</div>`);
+      }
+    }
+
+    // Load first question
+    loadQuestion();
+  </script>
+</body>
+</html>

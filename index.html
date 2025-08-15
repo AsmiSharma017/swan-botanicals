@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swan Botanicals</title>
+
+<!-- IMPORT FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=The+Seasons&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mongolia&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: url('background.png') center center / cover no-repeat fixed;
+  }
+
+  /* SIDEBAR (Navbar on right) */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 240px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+    z-index: 200;
+    transition: transform 0.3s ease-in-out;
+  }
+  .sidebar a {
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    margin: 15px 0;
+    transition: 0.3s;
+  }
+  .sidebar a:hover {
+    color: #006666;
+    transform: scale(1.1);
+  }
+  
+  /* Hamburger Button */
+  .hamburger {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 300;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    border-radius: 3px;
+    display: block;
+  }
+
+  /* HERO */
+  .center-content {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 240px;
+  }
+  .brand-logo {
+    width: 40vw;
+    max-width: 1200px;
+    min-width: 280px;
+    height: auto;
+  }
+  
+  /* GENERAL SECTION STYLES */
+  section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: auto;
+    padding-right: 260px;
+  }
+  
+  /* ANIMATIONS */
+  .hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+  }
+  .show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .slide-left {
+    transform: translateX(-50px);
+  }
+  .slide-right {
+    transform: translateX(50px);
+  }
+  .show.slide-left, .show.slide-right {
+    transform: translateX(0);
+  }
+  
+  /* ABOUT LAYOUT */
+  .about-container {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 30px;
+  }
+  .about-text {
+    flex: 1 1 400px;
+    font-family: 'The Seasons', serif;
+    font-size: 18px; /* Increased font size */
+    line-height: 1.6;
+  }
+  .about-text h2,
+  .about-text h3 {
+    font-family: 'The Seasons', serif; /* Changed to The Seasons */
+    font-weight: bold;
+  }
+  .about-img {
+    flex: 1 1 400px;
+  }
+  .about-img img {
+    width: 100%;
+    border-radius: 12px;
+  }
+  
+  /* PRODUCT CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'The Seasons', serif; /* Changed to The Seasons */
+    font-size: 17px; /* Increased font size */
+  }
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+  .card h3 {
+    margin: 15px 0 10px;
+    font-family: 'The Seasons', serif;
+  }
+  .card p {
+    padding: 0 15px 20px;
+    color: #555;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* FOOTER */
+  footer {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(6px);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 50px;
+    border-radius: 8px;
+  }
+  
+  /* RESPONSIVE FIX */
+  @media (max-width: 1024px) {
+    section {
+      padding-right: 20px;
+    }
+    .center-content {
+      padding-right: 0;
+    }
+    .sidebar {
+      transform: translateX(100%);
+    }
+    .sidebar.active {
+      transform: translateX(0);
+    }
+    .hamburger {
+      display: flex;
+    }
+  }
+
+
+
+  /*footer css*/
+
+
+  .footer {
+    background-color: #b698a7; /* Sage green */
+    color: white;
+    padding: 40px 20px 20px;
+    font-family: Arial, sans-serif;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .footer-about {
+    flex: 1 1 250px;
+    margin-bottom: 20px;
+  }
+
+  .footer-logo {
+    max-width: 120px;
+    margin-bottom: 10px;
+  }
+
+  .footer-about p {
+    margin: 10px 0;
+    line-height: 1.5;
+  }
+
+  .footer-socials a {
+    color: white;
+    margin-right: 10px;
+    font-size: 18px;
+    transition: color 0.3s;
+  }
+
+  .footer-socials a:hover {
+    color: #2f4f4f; /* Darker green */
+  }
+
+  .footer-links {
+    flex: 1 1 150px;
+    margin-bottom: 20px;
+  }
+
+  .footer-links h4 {
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  .footer-links a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 5px 0;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #2f4f4f; /* Darker green */
+  }
+
+  .footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .footer-bottom i {
+    margin-right: 5px;
+  }
+
+
+
+
+  /*footer css end*/
+</style>
+</head>
+<body>
+
+<!-- HAMBURGER BUTTON -->
+<div class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('active')">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- SIDEBAR NAVBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <img src="logo.webp" alt="Logo" width="100">
+  </div>
+  <a href="#about">About Us</a>
+  <a href="skin.html">Skin</a>
+  <a href="hair.html">Hair</a>
+  <a href="quiz.html">Quiz</a>
+  <a href="contact.html">Contact</a>
+
+</div>
+
+<!-- HERO -->
+<div class="center-content">
+  <img src="brand-logo.png" alt="Swan Botanicals Logo" class="brand-logo">
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+  <div class="about-container">
+    <div class="about-text hidden slide-left">
+      <h2>About Swan Botanicals</h2>
+      <h3>Purpose Statement & Essence</h3>
+      <p><strong>Purpose:</strong> To empower safe, natural skin formulated from the finest botanical ingredients, inspired by mothers, love, showcasing sustainability and integrity.</p>
+      <p><strong>Essence:</strong> Quality crafted, botanically infused, and customer-centric.</p>
+      <h3>Vision & Mission</h3>
+      <p><strong>Vision:</strong> To become the go-to name in botanical beauty where safety, sustainability, and visible results come together.</p>
+      <p><strong>Mission:</strong> Our mission is to put customer safety and satisfaction at the heart of everything we do, delivering gentle yet effective botanical products inspired by a mother’s love.</p>
+      <h3>Brand Values</h3>
+      <ul>
+        <li><strong>Customer-First Care:</strong> Prioritizing safety and satisfaction.</li>
+        <li><strong>Mother-Inspired Nurturing:</strong> Reflecting gentle, loving care.</li>
+        <li><strong>Result-Driven Simplicity:</strong> Effective, simple solutions.</li>
+      </ul>
+      <h3>Unique Selling Proposition (USP)</h3>
+      <ul>
+        <li>99% Botanical, 0% Synthetic Chemicals</li>
+        <li>Mother-Tested, Dermatologist-Verified (with AYUSH license and customer testing)</li>
+      </ul>
+    </div>
+    <div class="about-img hidden slide-right">
+      <img src="about-image.png" alt="About Swan Botanicals">
+    </div>
+  </div>
+</section>
+
+<!-- SKIN & HAIR SECTION -->
+<section id="products" class="hidden">
+  <div class="cards">
+    <div id="skin" class="card hidden" onclick="location.href='skin.html'">
+      <img src="skin.jpg" alt="Skin Products">
+      <h3>Skin</h3>
+      <p>Discover our botanical skincare collection crafted with natural ingredients to nourish and protect your skin.</p>
+    </div>
+    <div id="hair" class="card hidden" onclick="location.href='hair.html'">
+      <img src="hair.jpg" alt="Hair Products">
+      <h3>Hair</h3>
+      <p>Nurture your hair with our plant-based treatments designed to strengthen and revitalize.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+
+
+
+
+
+
+
+
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Left Section -->
+    <div class="footer-about">
+      <img src="logo.webp" alt="The House of Swan Logo" class="footer-logo">
+      <h3>The House of Swan</h3>
+      <p>Crafting confidence through botanical beauty, exquisite studio services, and bespoke tailoring.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- Middle Section -->
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Services</h4>
+      <a href="#">Swan Botanicals</a>
+      <a href="#">Swan Studios</a>
+      <a href="#">Swan Threads</a>
+      <a href="#">Book Now</a>
+    </div>
+
+   
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 The House of Swan. All rights reserved.</p>
+    <p><i class="fas fa-envelope"></i> info@thehouseofswan.in | <i class="fas fa-phone"></i> +91-9492785945</p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+<!--FOOTER END-->
+
+<!-- SECTION ANIMATIONS -->
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haircare Product Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Playfair Display', serif;
+}
+body { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 260px; background: #e0e9e0; padding: 20px;
+    display: flex; flex-direction: column; align-items: center;
+    position: fixed; top: 0; left: 0; bottom: 0;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease; z-index: 1000;
+    overflow-y: auto;
+}
+.sidebar.hidden { transform: translateX(-100%); }
+.sidebar .logo img { margin-bottom: 20px; max-width: 100%; height: auto; }
+.sidebar a { text-decoration: none; color: #333; margin: 10px 0; font-weight: 500; }
+.sidebar a:hover { color: #2f4f2f; }
+
+/* Cart section */
+.cart-info { width: 100%; background: #fff; border-radius: 8px; padding: 10px; margin-top: 20px; font-size: 0.9rem; }
+.cart-header { font-weight: bold; margin-bottom: 8px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
+.cart-item-name { flex: 1; }
+.cart-controls { display: flex; align-items: center; gap: 5px; }
+.cart-btn {
+    background: #2f4f2f; color: white; padding: 2px 6px;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-size: 0.8rem;
+}
+.cart-btn:hover { background: #3d5c3d; }
+.cart-summary { margin-top: 10px; border-top: 1px solid #ccc; padding-top: 8px; display: flex; justify-content: space-between; }
+
+/* Hamburger */
+.hamburger { display: none; position: fixed; top: 15px; left: 15px; background: #e0e9e0; border: none; padding: 8px; border-radius: 6px; cursor: pointer; z-index: 1100; }
+.hamburger span { display: block; width: 22px; height: 2px; background: #333; margin: 5px 0; }
+
+/* Main layout */
+.main { margin-left: 260px; flex: 1; background: url('floral.jpg') no-repeat center/cover; position: relative; }
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.4); z-index: 1; }
+
+header { text-align: center; padding: 40px 20px; position: relative; z-index: 2; }
+header h1 { font-size: 2.5rem; color: #3a2e2e; }
+
+.container { max-width: 1100px; margin: auto; padding: 20px; z-index: 2; position: relative; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+
+/* Product cards */
+.card { background: rgba(255,255,255,0.85); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.card.big { grid-column: span 3; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 18px rgba(0,0,0,0.25); }
+.card h2 { font-size: 1.2rem; margin-bottom: 10px; color: #222; }
+.card p { font-size: 0.95rem; color: #555; }
+
+.product-img { width: 100%; max-width: 300px; margin: 0 auto 10px; }
+.product-img img { width: 100%; height: auto; border-radius: 8px; }
+.big .product-img { max-width: 250px; margin: 0; flex-shrink: 0; }
+
+.add-to-cart { background: #2f4f2f; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 6px; margin-top: 10px; }
+.add-to-cart:hover { background: #3d5c3d; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container { grid-template-columns: repeat(2, 1fr); }
+    .card.big { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .main { margin-left: 0; }
+    .container { grid-template-columns: 1fr; }
+    .card.big { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hamburger -->
+<button class="hamburger" id="hamburgerBtn">
+    <span></span><span></span><span></span>
+</button>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="logo"><img src="logo.webp" alt="Logo" width="100"></div>
+  <a href="index.html">Home</a>
+  <a href="skin.html">Skin</a>
+  <a href="quiz.html">Quiz</a>
+  <a href="contact.html">Contact</a>
+
+  <!-- Cart Section -->
+  <div class="cart-info" id="cart">
+    <div class="cart-header">🛒 Your Cart</div>
+    <div id="cart-items"></div>
+    <div class="cart-summary">
+      <span>Total:</span>
+      <span id="cart-total">₹0.00</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+<div class="overlay"></div>
+<header><h1>Our Haircare Collection</h1></header>
+<div class="container">
+    <div class="card">
+        <div class="product-img"><img src="product1.jpg"></div>
+        <h2>Gloha Shampoo</h2> <p>Fresh clean scalp with nature's wellness</p><br><p><b>₹850.00</b></p>
+        <button class="add-to-cart" data-name="Gloha Shampoo" data-price="850">Add to Cart</button>
+    </div>
+    <div class="card">
+        <div class="product-img"><img src="product2.jpg"></div>
+        <h2>Botanicals Conditioner</h2>
+        <p>Smooth hair ,botanical care!</p><br><p><b>₹850.00</b></p>
+        <button class="add-to-cart" data-name="Botanicals Conditioner" data-price="850">Add to Cart</button>
+    </div>
+    <div class="card">
+        <div class="product-img"><img src="product3.jpg"></div>
+        <h2>Botanical Hair Oil</h2> <p>Nurture your hair with nature's essence.</p><br><p><b>₹1275.00</b></p>
+        <button class="add-to-cart" data-name="Botanical Hair Oil" data-price="1275">Add to Cart</button>
+    </div>
+    <div class="card big">
+        <div class="product-img"><img src="hair.jpg"></div>
+            <h2>The Swan Ritual Trio</h2> <p>Shampoo,Condition,Nutrition all in one!</p><br><p><b>₹3000.00</b></p>
+            <button class="add-to-cart" data-name="Swan Ritual Trio" data-price="3000">Add to Cart</button>
+    </div>
+</div>
+</div>
+
+<script>
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+hamburgerBtn.addEventListener('click', ()=>{ document.getElementById('sidebar').classList.toggle('hidden'); });
+
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem('cart')) || {};
+renderCart();
+
+// Add to cart
+document.querySelectorAll('.add-to-cart').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        let name = btn.dataset.name;
+        let price = parseFloat(btn.dataset.price);
+        if(cart[name]) {
+            cart[name].qty++;
+        } else {
+            cart[name] = { price: price, qty: 1 };
+        }
+        saveCart();
+    });
+});
+
+// Save cart
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+}
+
+// Render cart UI
+function renderCart() {
+    let cartItemsEl = document.getElementById('cart-items');
+    cartItemsEl.innerHTML = '';
+    let total = 0;
+    for(let name in cart) {
+        let item = cart[name];
+        total += item.price * item.qty;
+
+        let div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+            <span class="cart-item-name">${name}</span>
+            <div class="cart-controls">
+                <button class="cart-btn" onclick="changeQty('${name}',-1)">-</button>
+                <span>${item.qty}</span>
+                <button class="cart-btn" onclick="changeQty('${name}',1)">+</button>
+            </div>
+        `;
+        cartItemsEl.appendChild(div);
+    }
+    document.getElementById('cart-total').textContent = `₹${total.toFixed(2)}`;
+}
+
+// Change quantity
+function changeQty(name, delta) {
+    if(cart[name]) {
+        cart[name].qty += delta;
+        if(cart[name].qty <= 0) delete cart[name];
+        saveCart();
+    }
+}
+</script>
+</body>
+</html>
